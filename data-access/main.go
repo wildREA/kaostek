@@ -1,40 +1,15 @@
 package main
 
 import (
-	"database/sql"
-	"fmt"
+	"data-access/db"
+	"data-access/handlers"
 	"log"
-	"os"
-	"time"
-
-	"github.com/go-sql-driver/mysql"
+	"net/http"
 )
 
-var db *sql.DB
-
+// Establish db connection, define HTTP route, start server on port :8080
 func main() {
-	// Capture connection properties.
-	cfg := mysql.NewConfig()
-	cfg.User = os.Getenv("DBUSER")
-	cfg.Passwd = os.Getenv("DBPASS")
-	cfg.Net = "tcp"
-	cfg.Addr = "127.0.0.1:3306"
-	cfg.DBName = "kaostekdb"
-
-	// Get a database handle.
-	var err error
-	db, err = sql.Open("mysql", cfg.FormatDSN())
-	if err != nil {
-		panic(err)
-	}
-
-	pingErr := db.Ping()
-	if pingErr != nil {
-		log.Fatal(pingErr)
-	}
-	fmt.Println("Connected! >>> [" + cfg.DBName + "]")
-
-	db.SetMaxOpenConns(1)
-	db.SetMaxIdleConns(1)
-	db.SetConnMaxIdleTime(1 * time.Minute)
+	db.Connect()
+	http.HandleFunc("/products", handlers.GetProducts)
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
