@@ -15,6 +15,7 @@ func GetProducts(w http.ResponseWriter, r *http.Request) {
 	if securityfallbacks.CheckInternalServerStatus(w, err) {
 		return
 	}
+
 	defer rows.Close() // Close rows after querying
 
 	// Assign products into rows after query scan
