@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
 	"github.com/go-sql-driver/mysql"
 )
@@ -24,7 +25,7 @@ func main() {
 	var err error
 	db, err = sql.Open("mysql", cfg.FormatDSN())
 	if err != nil {
-		log.Fatal(err)
+		panic(err)
 	}
 
 	pingErr := db.Ping()
@@ -32,4 +33,8 @@ func main() {
 		log.Fatal(pingErr)
 	}
 	fmt.Println("Connected! >>> [" + cfg.DBName + "]")
+
+	db.SetMaxOpenConns(1)
+	db.SetMaxIdleConns(1)
+	db.SetConnMaxIdleTime(1 * time.Minute)
 }
