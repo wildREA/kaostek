@@ -42,6 +42,7 @@ func Connect() {
 	if pingErr != nil {
 		log.Fatalf("unable to ping DB: %v", pingErr)
 	}
+
 	fmt.Println("Connected! >>> [" + cfg.DBName + "]")
 
 	// Connection safety measures
