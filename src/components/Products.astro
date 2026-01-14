@@ -11,14 +11,19 @@ import produc_css from '../styles/products.css';
 		<section id="table" style="overflow-x: auto;">
 			<table>
 				<thead>
-					{products.map((p: any) => {
+					<th>Serial</th>
+					<th>Product</th>
+					<th>Price</th>
+				</thead>
+				<tbody>
+					{products.map((p: any) => (
 						<tr>
 							<td>{p.id}</td>
 							<td>{p.name}</td>
 							<td>{p.price}</td>
 						</tr>
-					})}
-				</thead>
+					))}
+				</tbody>
 			</table>
 		</section>
 	</main>
