@@ -38,7 +38,7 @@ domain.Product
 JSON array (/products)
   ↓ fetch()
   ↓
-Astro map()
+Astro map() (SSR phase)
   ↓
 <table><tr>
 ```
