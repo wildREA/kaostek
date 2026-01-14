@@ -2,8 +2,8 @@ package handlers
 
 import (
 	"data-access/db"
-	"data-access/models"
-	securityfallbacks "data-access/security_fallbacks"
+	"data-access/domain"
+	"data-access/middleware"
 	"encoding/json"
 	"net/http"
 )
@@ -12,24 +12,24 @@ import (
 func GetProducts(w http.ResponseWriter, r *http.Request) {
 	// Query rows to select all products
 	rows, err := db.Query("SELECT product_id, product_name, product_price FROM vProducts;")
-	if securityfallbacks.CheckInternalServerStatus(w, err) {
+	if middleware.CheckInternalServerStatus(w, err) {
 		return
 	}
 
 	defer rows.Close() // Close rows after querying
 
 	// Assign products into rows after query scan
-	products := []models.Product{}
+	products := []domain.Product{}
 	for rows.Next() {
-		var p models.Product
-		if securityfallbacks.ValidateQueryScan(w, rows, p) {
+		var p domain.Product
+		if middleware.ValidateQueryScan(w, rows, &p) {
 			return
 		}
 		products = append(products, p)
 	}
 
 	// Check server status before sending data
-	if securityfallbacks.VerifyRowsQueried(w, rows) {
+	if middleware.VerifyRowsQueried(w, rows) {
 		return
 	}
 

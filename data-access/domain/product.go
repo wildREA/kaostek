@@ -1,4 +1,4 @@
-package models
+package domain
 
 // handlers.GetProducts (specifies identifiers)
 type Product struct {
